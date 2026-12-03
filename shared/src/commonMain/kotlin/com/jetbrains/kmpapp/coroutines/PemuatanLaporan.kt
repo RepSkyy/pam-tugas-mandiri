@@ -25,6 +25,7 @@ suspend fun ambilRiwayat(): List<Laporan> {
         Laporan(
             id = "LP-001",
             judul = "Lampu jalan mati",
+            lokasi = "Dekat taman kota",
             deskripsi = "Lampu jalan di dekat taman tidak menyala.",
             status = StatusLaporan.Diproses,
         ),
@@ -68,6 +69,7 @@ suspend fun muatDetail(id: String): Laporan = withContext(Dispatchers.IO) {
     Laporan(
         id = id,
         judul = "Detail laporan $id",
+        lokasi = "Lampung",
         deskripsi = "Data contoh yang nantinya diganti dengan hasil repository.",
         status = StatusLaporan.Diproses,
     )

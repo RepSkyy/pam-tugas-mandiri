@@ -24,6 +24,7 @@ class PertemuanTigaTest {
         val laporan = Laporan(
             id = "LP-TEST",
             judul = "Jalan berlubang",
+            lokasi = "Depan taman kota",
             deskripsi = "Ada lubang di depan taman.",
             fotoUrl = null,
             status = StatusLaporan.Ditolak("Lokasi tidak lengkap"),
@@ -32,7 +33,7 @@ class PertemuanTigaTest {
         assertFalse(laporan.adaFoto())
         assertTrue(laporan.copy(fotoUrl = "https://example.test/foto.jpg").adaFoto())
         assertEquals("Ditolak: Lokasi tidak lengkap", laporan.status.label())
-        assertEquals("Jalan berlubang — Ditolak: Lokasi tidak lengkap", laporan.ringkas())
+        assertEquals("Jalan berlubang — Depan taman kota — Ditolak: Lokasi tidak lengkap", laporan.ringkas())
     }
 
     @Test

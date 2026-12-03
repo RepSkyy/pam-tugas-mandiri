@@ -4,11 +4,11 @@
 
 Model berada di `shared/src/commonMain/kotlin/com/jetbrains/kmpapp/model/Laporan.kt`.
 
-`Laporan` memiliki `id`, `judul`, `deskripsi`, `fotoUrl`, dan `status`. `id`, `judul`, `deskripsi`, serta `status` wajib ada. Hanya `fotoUrl` yang nullable (`String?`), karena laporan boleh tidak memiliki foto. `adaFoto()` menggunakan `!fotoUrl.isNullOrBlank()`, jadi tidak membutuhkan `!!` dan URL kosong juga tidak dianggap foto.
+`Laporan` memiliki `id`, `judul`, `lokasi`, `deskripsi`, `fotoUrl`, dan `status`. Semua kolom selain `fotoUrl` wajib ada. `fotoUrl` nullable (`String?`), karena laporan boleh tidak memiliki foto. `adaFoto()` menggunakan `!fotoUrl.isNullOrBlank()`, jadi tidak membutuhkan `!!` dan URL kosong juga tidak dianggap foto.
 
-`StatusLaporan` memiliki `Diajukan`, `Diproses`, `Selesai`, dan `Ditolak(alasan)`. `label()` menangani semua varian, sementara `ringkas()` menyusun judul dengan label status.
+`StatusLaporan` memiliki `Diajukan`, `Diproses`, `Selesai`, dan `Ditolak(alasan)`. `label()` menangani semua varian, sementara `ringkas()` menyusun judul, lokasi, dan label status.
 
-Untuk entitas laporan dalam tema kelompok, kolom yang boleh kosong adalah `fotoUrl`; kolom identitas dan isi laporan tetap wajib agar laporan bisa dikenali dan ditindaklanjuti.
+Untuk entitas laporan dalam tema kelompok, kolom yang boleh kosong adalah `fotoUrl`; identitas, judul, lokasi, deskripsi, dan status tetap wajib agar laporan bisa dikenali dan ditindaklanjuti.
 
 ### Error yang ditemui dan perbaikannya
 

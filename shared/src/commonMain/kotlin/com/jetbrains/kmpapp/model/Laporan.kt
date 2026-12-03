@@ -3,6 +3,7 @@ package com.jetbrains.kmpapp.model
 data class Laporan(
     val id: String,
     val judul: String,
+    val lokasi: String,
     val deskripsi: String,
     val fotoUrl: String? = null,
     val status: StatusLaporan = StatusLaporan.Diajukan,
@@ -22,6 +23,6 @@ fun StatusLaporan.label(): String = when (this) {
     is StatusLaporan.Ditolak -> "Ditolak: $alasan"
 }
 
-fun Laporan.ringkas(): String = "$judul — ${status.label()}"
+fun Laporan.ringkas(): String = "$judul — $lokasi — ${status.label()}"
 
 fun Laporan.adaFoto(): Boolean = !fotoUrl.isNullOrBlank()

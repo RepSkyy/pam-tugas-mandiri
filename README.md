@@ -1,8 +1,9 @@
 # PAM Tugas Mandiri
 
-Aplikasi Kotlin Multiplatform untuk latihan sebelum Pertemuan 3. UI menampilkan sapaan, NIM, dan platform melalui deklarasi `expect`/`actual`; latihan model laporan, coroutine, dan Flow ada di modul `shared`.
+Aplikasi Kotlin Multiplatform untuk latihan sebelum Pertemuan 5. Form laporan memakai state hoisting, ViewModel/StateFlow, validasi, dan penyimpanan daftar laporan.
 
-Catatan pengerjaan dan hasil pengukuran: [docs/pertemuan-3.md](docs/pertemuan-3.md).
+- [Catatan Pertemuan 3](docs/pertemuan-3.md)
+- [Catatan Pertemuan 5](docs/pertemuan-5.md)
 
 ## Menjalankan aplikasi Android
 
@@ -26,9 +27,9 @@ Target desktop/JVM tetap tersedia sebagai target alternatif:
 
 ## Tangkapan layar
 
-Berikut tangkapan layar aplikasi yang dijalankan pada target desktop/JVM; UI Android menggunakan UI bersama yang sama.
+Tangkapan layar UI bersama yang dijalankan pada target desktop/JVM; tampilan Android memakai UI yang sama.
 
-![Aplikasi KMP berjalan di desktop](screenshots/app-desktop.png)
+![Form laporan KMP berjalan di desktop](screenshots/app-desktop.png)
 
 ## Implementasi platform
 

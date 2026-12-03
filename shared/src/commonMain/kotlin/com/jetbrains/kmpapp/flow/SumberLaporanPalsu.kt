@@ -12,6 +12,7 @@ import kotlinx.coroutines.flow.map
 private val laporanContoh = Laporan(
     id = "LP-002",
     judul = "Tempat sampah rusak",
+    lokasi = "Halte pusat kota",
     deskripsi = "Tempat sampah di halte perlu diperbaiki.",
 )
 
