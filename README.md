@@ -1,8 +1,8 @@
 # PAM Tugas Mandiri
 
-Aplikasi Kotlin Multiplatform sederhana untuk tugas sebelum Pertemuan 2.
+Aplikasi Kotlin Multiplatform untuk latihan sebelum Pertemuan 3. UI menampilkan sapaan, NIM, dan platform melalui deklarasi `expect`/`actual`; latihan model laporan, coroutine, dan Flow ada di modul `shared`.
 
-Aplikasi menampilkan sapaan, NIM, dan platform yang terdeteksi melalui deklarasi `expect`/`actual`.
+Catatan pengerjaan dan hasil pengukuran: [docs/pertemuan-3.md](docs/pertemuan-3.md).
 
 ## Menjalankan aplikasi Android
 
