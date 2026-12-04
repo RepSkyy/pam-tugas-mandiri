@@ -17,18 +17,25 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.jetbrains.kmpapp.data.PenyimpananLaporan
+
 import com.jetbrains.kmpapp.model.label
 import com.jetbrains.kmpapp.model.ringkas
+import com.jetbrains.kmpapp.presentation.DaftarUiState
+import com.jetbrains.kmpapp.presentation.DaftarViewModel
 import com.jetbrains.kmpapp.presentation.DetailUiState
 import com.jetbrains.kmpapp.presentation.DetailViewModel
 
 @Composable
 fun LayarDaftarLaporan(
+    viewModel: DaftarViewModel,
     onPilihLaporan: (String) -> Unit,
     onBukaDemo: () -> Unit,
 ) {
-    val daftar by PenyimpananLaporan.daftar.collectAsState()
+    val state by viewModel.uiState.collectAsState()
+
+    LaunchedEffect(viewModel) {
+        viewModel.muat()
+    }
 
     Column(
         modifier = Modifier
@@ -47,20 +54,30 @@ fun LayarDaftarLaporan(
             Text("Demo Pertemuan 4")
         }
         Text("Daftar laporan", style = MaterialTheme.typography.titleLarge)
-        LazyColumn(
-            modifier = Modifier.weight(1f),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            items(daftar, key = { it.id }) { laporan ->
-                Card(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(bottom = 4.dp),
-                    onClick = { onPilihLaporan(laporan.id) },
-                ) {
-                    Column(Modifier.padding(12.dp)) {
-                        Text(laporan.ringkas())
-                        Text("ID: ${laporan.id}")
+
+        when (val daftar = state) {
+            DaftarUiState.Memuat -> Text("Memuat laporan...")
+            DaftarUiState.Kosong -> Text("Belum ada laporan.")
+            is DaftarUiState.Gagal -> {
+                Text("Gagal memuat: ${daftar.pesan}", color = MaterialTheme.colorScheme.error)
+                Button(onClick = viewModel::muat) { Text("Coba lagi") }
+            }
+
+            is DaftarUiState.Berhasil -> LazyColumn(
+                modifier = Modifier.weight(1f),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                items(daftar.laporan, key = { it.id }) { laporan ->
+                    Card(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(bottom = 4.dp),
+                        onClick = { onPilihLaporan(laporan.id) },
+                    ) {
+                        Column(Modifier.padding(12.dp)) {
+                            Text(laporan.ringkas())
+                            Text("ID: ${laporan.id}")
+                        }
                     }
                 }
             }

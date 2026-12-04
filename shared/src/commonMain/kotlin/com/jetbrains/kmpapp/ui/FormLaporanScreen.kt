@@ -28,7 +28,7 @@ fun FormLaporanScreen(
     val state by viewModel.uiState.collectAsState()
 
     LaunchedEffect(state.pesanSukses) {
-        if (state.pesanSukses != null) {
+        if (state.pesanSukses == "Laporan terkirim") {
             viewModel.kosongkan()
             selesai()
         }
@@ -66,12 +66,19 @@ fun FormLaporanScreen(
         )
 
         state.pesanGalatJudul?.let { Text(it, color = MaterialTheme.colorScheme.error) }
+        state.pesanGalatJaringan?.let { Text(it, color = MaterialTheme.colorScheme.error) }
         state.pesanSukses?.let { Text(it, color = MaterialTheme.colorScheme.primary) }
 
-        Button(onClick = viewModel::kirim) {
-            Text("Kirim laporan")
+        Button(
+            onClick = viewModel::kirim,
+            enabled = !state.sedangMengirim,
+        ) {
+            Text(if (state.sedangMengirim) "Mengirim..." else "Kirim laporan")
         }
-        OutlinedButton(onClick = viewModel::kosongkan) {
+        OutlinedButton(
+            onClick = viewModel::kosongkan,
+            enabled = !state.sedangMengirim,
+        ) {
             Text("Kosongkan")
         }
     }

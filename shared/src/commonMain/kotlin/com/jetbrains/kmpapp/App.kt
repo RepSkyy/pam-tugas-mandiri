@@ -21,6 +21,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 
 import androidx.navigation.compose.rememberNavController
+import com.jetbrains.kmpapp.presentation.DaftarViewModel
 import com.jetbrains.kmpapp.presentation.DetailViewModel
 import com.jetbrains.kmpapp.presentation.FormLaporanViewModel
 import com.jetbrains.kmpapp.ui.FormLaporanScreen
@@ -74,7 +75,9 @@ fun App(formViewModel: FormLaporanViewModel? = null) {
             modifier = Modifier.padding(innerPadding),
         ) {
             composable<Rute.Daftar> {
+                val daftarViewModel: DaftarViewModel = viewModel()
                 LayarDaftarLaporan(
+                    viewModel = daftarViewModel,
                     onPilihLaporan = { id -> navController.navigate(Rute.Detail(id)) },
                     onBukaDemo = { navController.navigate(Rute.Demo) },
                 )

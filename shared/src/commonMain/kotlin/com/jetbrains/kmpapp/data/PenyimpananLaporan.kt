@@ -33,6 +33,20 @@ object PenyimpananLaporan {
         _daftar.update { daftarLama -> daftarLama + laporan }
     }
 
+    fun gantiSemua(laporanBaru: List<Laporan>) {
+        _daftar.value = laporanBaru
+    }
+
+    fun simpanDariJaringan(laporanBaru: Laporan) {
+        _daftar.update { daftarLama ->
+            if (daftarLama.any { it.id == laporanBaru.id }) {
+                daftarLama.map { if (it.id == laporanBaru.id) laporanBaru else it }
+            } else {
+                daftarLama + laporanBaru
+            }
+        }
+    }
+
     fun perbaruiStatus(id: String, status: StatusLaporan) {
         _daftar.update { daftarLama ->
             daftarLama.map { laporan ->

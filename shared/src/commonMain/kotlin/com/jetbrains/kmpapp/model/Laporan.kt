@@ -26,3 +26,11 @@ fun StatusLaporan.label(): String = when (this) {
 fun Laporan.ringkas(): String = "$judul — $lokasi — ${status.label()}"
 
 fun Laporan.adaFoto(): Boolean = !fotoUrl.isNullOrBlank()
+
+fun artiStatus(kode: Int): String = when (kode) {
+    in 200..299 -> "Berhasil"
+    in 300..399 -> "Pengalihan"
+    in 400..499 -> "Kesalahan permintaan"
+    in 500..599 -> "Kesalahan server"
+    else -> "Status tidak dikenal"
+}
