@@ -7,19 +7,32 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.jetbrains.kmpapp.presentation.FormLaporanViewModel
 
 @Composable
-fun FormLaporanScreen(viewModel: FormLaporanViewModel) {
+fun FormLaporanScreen(
+    viewModel: FormLaporanViewModel,
+    selesai: () -> Unit = {},
+) {
     val state by viewModel.uiState.collectAsState()
+
+    LaunchedEffect(state.pesanSukses) {
+        if (state.pesanSukses != null) {
+            viewModel.kosongkan()
+            selesai()
+        }
+    }
 
     Column(
         modifier = Modifier
@@ -51,6 +64,16 @@ fun FormLaporanScreen(viewModel: FormLaporanViewModel) {
             label = { Text("Deskripsi") },
             minLines = 3,
         )
+
+        state.pesanGalatJudul?.let { Text(it, color = MaterialTheme.colorScheme.error) }
+        state.pesanSukses?.let { Text(it, color = MaterialTheme.colorScheme.primary) }
+
+        Button(onClick = viewModel::kirim) {
+            Text("Kirim laporan")
+        }
+        OutlinedButton(onClick = viewModel::kosongkan) {
+            Text("Kosongkan")
+        }
     }
 }
 

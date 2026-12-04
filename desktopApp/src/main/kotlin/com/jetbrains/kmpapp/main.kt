@@ -8,8 +8,8 @@ import androidx.compose.ui.window.application
 fun main() = application {
     Window(
         onCloseRequest = ::exitApplication,
-        title = "Form Laporan",
-        state = WindowState(width = 480.dp, height = 600.dp),
+        title = "Demo PAM — Pertemuan 4",
+        state = WindowState(width = 1100.dp, height = 900.dp),
     ) {
         App()
     }
