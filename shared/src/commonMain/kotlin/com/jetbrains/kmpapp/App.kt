@@ -6,6 +6,7 @@ import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -23,7 +24,11 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.jetbrains.kmpapp.presentation.DaftarViewModel
 import com.jetbrains.kmpapp.presentation.DetailViewModel
+import com.jetbrains.kmpapp.data.Asisten
+import com.jetbrains.kmpapp.data.AsistenPalsu
+import com.jetbrains.kmpapp.presentation.AsistenViewModel
 import com.jetbrains.kmpapp.presentation.FormLaporanViewModel
+import com.jetbrains.kmpapp.ui.AsistenScreen
 import com.jetbrains.kmpapp.ui.FormLaporanScreen
 import com.jetbrains.kmpapp.ui.LayarDaftarLaporan
 import com.jetbrains.kmpapp.ui.LayarDetail
@@ -31,8 +36,12 @@ import com.jetbrains.kmpapp.ui.LayarProfil
 import com.jetbrains.kmpapp.ui.PertemuanEmpatScreen
 
 @Composable
-fun App(formViewModel: FormLaporanViewModel? = null) {
+fun App(
+    formViewModel: FormLaporanViewModel? = null,
+    asisten: Asisten = AsistenPalsu(),
+) {
     val laporanViewModel = formViewModel ?: remember { FormLaporanViewModel() }
+    val asistenViewModel = remember { AsistenViewModel(asisten) }
     val navController = rememberNavController()
     var tabDipilih by remember { mutableStateOf<Rute>(Rute.Daftar) }
 
@@ -66,6 +75,15 @@ fun App(formViewModel: FormLaporanViewModel? = null) {
                     icon = { Text("P") },
                     label = { Text("Profil") },
                 )
+                NavigationBarItem(
+                    selected = tabDipilih == Rute.Asisten,
+                    onClick = {
+                        tabDipilih = Rute.Asisten
+                        navController.pindahTab(Rute.Asisten)
+                    },
+                    icon = { Text("AI") },
+                    label = { Text("Asisten") },
+                )
             }
         },
     ) { innerPadding ->
@@ -98,6 +116,9 @@ fun App(formViewModel: FormLaporanViewModel? = null) {
             }
             composable<Rute.Demo> {
                 PertemuanEmpatScreen()
+            }
+            composable<Rute.Asisten> {
+                AsistenScreen(asistenViewModel)
             }
         }
     }

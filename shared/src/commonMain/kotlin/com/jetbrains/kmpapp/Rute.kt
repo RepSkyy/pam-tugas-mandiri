@@ -17,4 +17,7 @@ sealed interface Rute {
 
     @Serializable
     data object Demo : Rute
+
+    @Serializable
+    data object Asisten : Rute
 }
