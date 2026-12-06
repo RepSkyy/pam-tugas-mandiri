@@ -19,10 +19,11 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.jetbrains.kmpapp.presentation.FormLaporanViewModel
+import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
 fun FormLaporanScreen(
-    viewModel: FormLaporanViewModel,
+    viewModel: FormLaporanViewModel = koinViewModel(),
     selesai: () -> Unit = {},
 ) {
     val state by viewModel.uiState.collectAsState()

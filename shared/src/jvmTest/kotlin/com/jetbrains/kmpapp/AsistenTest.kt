@@ -15,7 +15,7 @@ class AsistenTest {
     fun asistenPalsuMenghasilkanSaran() = runBlocking {
         val hasil = AsistenPalsu().sarankan("Lampu jalan mati")
 
-        assertIs<AsistenUiState.Berhasil>(
+        assertIs<AsistenUiState.Saran>(
             AsistenViewModel(AsistenPalsu()).also { it.mintaSaran("Lampu jalan mati") }
                 .uiState.value,
         )

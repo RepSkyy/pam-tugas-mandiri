@@ -24,10 +24,11 @@ import com.jetbrains.kmpapp.presentation.DaftarUiState
 import com.jetbrains.kmpapp.presentation.DaftarViewModel
 import com.jetbrains.kmpapp.presentation.DetailUiState
 import com.jetbrains.kmpapp.presentation.DetailViewModel
+import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
 fun LayarDaftarLaporan(
-    viewModel: DaftarViewModel,
+    viewModel: DaftarViewModel = koinViewModel(),
     onPilihLaporan: (String) -> Unit,
     onBukaDemo: () -> Unit,
 ) {
@@ -88,7 +89,7 @@ fun LayarDaftarLaporan(
 @Composable
 fun LayarDetail(
     id: String,
-    viewModel: DetailViewModel,
+    viewModel: DetailViewModel = koinViewModel(),
 ) {
     val state by viewModel.uiState.collectAsState()
 

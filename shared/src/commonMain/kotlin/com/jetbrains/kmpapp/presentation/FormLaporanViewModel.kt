@@ -3,7 +3,7 @@ package com.jetbrains.kmpapp.presentation
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.jetbrains.kmpapp.data.PenyimpananLaporan
-import com.jetbrains.kmpapp.data.SumberLaporanJaringan
+import com.jetbrains.kmpapp.data.PengirimLaporan
 import com.jetbrains.kmpapp.model.Laporan
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -23,7 +23,7 @@ data class FormLaporanUiState(
 )
 
 class FormLaporanViewModel(
-    private val sumber: SumberLaporanJaringan = SumberLaporanJaringan(),
+    private val sumber: PengirimLaporan,
 ) : ViewModel() {
     private val _uiState = MutableStateFlow(FormLaporanUiState())
     val uiState: StateFlow<FormLaporanUiState> = _uiState.asStateFlow()
@@ -33,7 +33,7 @@ class FormLaporanViewModel(
         _uiState.update { state ->
             state.copy(
                 judul = value,
-                pesanGalatJudul = if (value.trim().length >= 3) null else state.pesanGalatJudul,
+                pesanGalatJudul = if (value.isNotBlank()) null else state.pesanGalatJudul,
                 pesanGalatJaringan = null,
                 pesanSukses = null,
             )
@@ -48,13 +48,13 @@ class FormLaporanViewModel(
         _uiState.update { it.copy(deskripsi = value, pesanGalatJaringan = null, pesanSukses = null) }
     }
 
-    fun bisaKirim(): Boolean = _uiState.value.judul.trim().length >= 3
+    fun bisaKirim(): Boolean = _uiState.value.judul.isNotBlank()
 
     fun kirim() {
         val state = _uiState.value
         if (!bisaKirim() || state.sedangMengirim) {
             _uiState.update {
-                it.copy(pesanGalatJudul = if (!bisaKirim()) "Judul minimal tiga huruf." else null)
+                it.copy(pesanGalatJudul = if (!bisaKirim()) "Judul wajib diisi." else null)
             }
             return
         }

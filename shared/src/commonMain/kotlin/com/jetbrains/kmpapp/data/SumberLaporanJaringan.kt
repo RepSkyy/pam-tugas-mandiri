@@ -9,8 +9,8 @@ data class PesanUntuk(
 
 class SumberLaporanJaringan(
     private val api: ApiLaporan = ApiLaporan(buatClient()),
-) {
-    suspend fun semua(): List<Laporan> =
+) : PenyediaDaftarLaporan {
+    override suspend fun semua(): List<Laporan> =
         api.getSemua().map { it.keLaporan() }
 
     suspend fun satu(id: String): Laporan {

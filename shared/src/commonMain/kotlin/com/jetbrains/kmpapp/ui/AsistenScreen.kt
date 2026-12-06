@@ -24,10 +24,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.jetbrains.kmpapp.presentation.AsistenUiState
 import com.jetbrains.kmpapp.presentation.AsistenViewModel
+import org.koin.compose.viewmodel.koinViewModel
 import kotlinx.coroutines.launch
 
 @Composable
-fun AsistenScreen(viewModel: AsistenViewModel) {
+fun AsistenScreen(viewModel: AsistenViewModel = koinViewModel()) {
     val uiState by viewModel.uiState.collectAsState()
     val scope = rememberCoroutineScope()
     var deskripsi by remember { mutableStateOf("") }
@@ -53,12 +54,12 @@ fun AsistenScreen(viewModel: AsistenViewModel) {
         }
 
         when (val state = uiState) {
-            AsistenUiState.Siap -> Text("Saran akan ditampilkan di sini.")
+            AsistenUiState.Kosong -> Text("Saran akan ditampilkan di sini.")
             AsistenUiState.Memuat -> {
                 CircularProgressIndicator()
                 Text("Menyusun saran…")
             }
-            is AsistenUiState.Berhasil -> Card(Modifier.fillMaxWidth()) {
+            is AsistenUiState.Saran -> Card(Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(16.dp)) {
                     Text(state.saran.judul, style = MaterialTheme.typography.titleMedium)
                     Text("Kategori: ${state.saran.kategori}")
